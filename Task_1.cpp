@@ -1,38 +1,20 @@
 ﻿#include <iostream>
 #include <limits>
 #include <string>
-#include <sstream>
-
-void checkInputTask(int& a, int& b) {
-    while (true) {
-        std::cout << "Enter a, b: ";
-        std::string line;
-        if (!std::getline(std::cin, line)) {
-            std::cout << "Input error or end of input.\n";
-            continue;
-        }
-        std::stringstream ss(line);
-        if (ss >> a >> b && ss.eof()) {
-            break; // два числа
-        }
-        else {
-            std::cout << "Incorrect input. Enter exactly two numbers.\n";
-        }
-    }
-}
+#include <sstream> //для 'сканера' текста (string stream)
 
 void checkInputChoice(int& choice) {
     while (true) {
         std::cout << "Start?\n1. YES\n2. EXIT\n3. show menu\n";
         std::string line;
         if (!std::getline(std::cin, line)) {
-            std::cout << "Input error or end of input.\n";
+            std::cout << "Input error.\n";
             continue;
         }
         std::stringstream ss(line);
         if (ss >> choice && ss.eof()) {
             if (choice >= 1 && choice <= 3) {
-                break; // одно число от 1 до 3
+                break; // одно число в диапазоне и ничего больше
             }
             else {
                 std::cout << "Incorrect input. Enter 1, 2, or 3.\n";
@@ -44,25 +26,40 @@ void checkInputChoice(int& choice) {
     }
 }
 
+void Task() {
+    double N = 0, a, b;
+    for (int i = 1; i <= 30; i++) {
+        if (i % 2 == 0) { //четное
+            a = i / 2;
+            b = i * i * i;
+        }
+        else {   //нечетное
+            a = i;
+            b = i * i;
+        }
+        N += (a - b) * (a - b);
+    }
+    std::cout << "RESULT N = " << N << std::endl;
+}
+
 void Menu() {
+    setlocale(LC_ALL, "RU");
     std::cout << "\tTask 1\n";
-    std::cout << "Используя цикл while вычислить 𝑁 = ∑ (𝑎𝑖 − 𝑏𝑖)^2\n";
+    std::cout << "Вычисляется сумма всех слагаемых (a(i) - b(i))^2, при том i увеличивается от 1 до 30.\nЕсли i-четное: a = i/2, b = i^3.\nЕсли i - нечетное: a = i, b = i^2\n";
     std::cout << "Creator: Kseniya Siamionava\n";
 }
 
 int main() {
-    int choice = 0, a = 0, b = 0;
+    int choice = 0;
 
     while (true) {
         checkInputChoice(choice);
 
         if (choice == 1) {
-            checkInputTask(a, b);
-            int result =
-            std::cout << "Result: N = " << result << "\n";
+            Task();
         }
         else if (choice == 2) {
-            break; 
+            break;
         }
         else if (choice == 3) {
             Menu();
