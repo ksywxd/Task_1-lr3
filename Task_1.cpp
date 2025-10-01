@@ -28,7 +28,8 @@ void checkInputChoice(int& choice) {
 
 void Task() {
     double N = 0, a, b;
-    for (int i = 1; i <= 30; i++) {
+    int i = 1;
+    while (i <= 30){
         if (i % 2 == 0) { //четное
             a = i / 2;
             b = i * i * i;
@@ -38,6 +39,7 @@ void Task() {
             b = i * i;
         }
         N += (a - b) * (a - b);
+        i++;
     }
     std::cout << "RESULT N = " << N << std::endl;
 }
