@@ -1,5 +1,4 @@
 ﻿#include <iostream>
-#include <limits>
 #include <string>
 #include <sstream> //для 'сканера' текста (string stream)
 
